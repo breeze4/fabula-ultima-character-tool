@@ -1,0 +1,19 @@
+{
+  "name": "fabula-ultima-character-tool",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Fabula Ultima (Core v1.1 + High Fantasy Atlas) interactive character sheet, weapon forge, grimoire, and party tracker.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.2.0"
+  }
+}

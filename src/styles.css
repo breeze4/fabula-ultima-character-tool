@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #0f1420;
+  color: #e8ecf8;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(86, 207, 225, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 88% 92%, rgba(230, 184, 92, 0.06) 0%, transparent 40%);
+  min-height: 100vh;
+}
+
+.panel {
+  background: linear-gradient(180deg, rgba(22, 29, 46, 0.96) 0%, rgba(15, 20, 32, 0.98) 100%);
+  border: 1px solid rgba(230, 184, 92, 0.24);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.subpanel {
+  background: rgba(31, 41, 64, 0.6);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+}
+
+.tab-btn.active {
+  background: linear-gradient(180deg, rgba(230, 184, 92, 0.22) 0%, rgba(230, 184, 92, 0.08) 100%);
+  border-color: #e6b85c;
+  color: #f4d58d;
+}
+
+.crisis-glow {
+  animation: crisisPulse 1.6s infinite ease-in-out;
+}
+
+@keyframes crisisPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.55);
+  }
+  50% {
+    box-shadow: 0 0 14px 3px rgba(230, 57, 70, 0.85);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f1420;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2d3a59;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #e6b85c;
+}
