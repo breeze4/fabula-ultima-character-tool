@@ -39,54 +39,65 @@ function renderVitalStrip(hero, st) {
   const crisisPct = Math.round((st.crisis / Math.max(1, st.maxHp)) * 100);
 
   return `
-    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center text-xs">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center text-xs">
       <!-- HP -->
-      <div class="md:col-span-4 bg-obsidian-950/80 rounded-lg px-2.5 py-1.5 border ${st.inCrisis ? 'border-crimsonFu crisis-glow' : 'border-slate-700/80'}">
-        <div class="flex items-center justify-between mb-1">
-          <span class="font-bold text-emerald-400">HP <span class="text-white">${hero.hp}/${st.maxHp}</span> <span class="text-[10px] text-rose-400 font-normal">(Crisis ≤${st.crisis})</span></span>
-          <div class="flex gap-1">
-            ${[-10, -5, -1, 1, 5, 10].map(v => `<button onclick="adjVital('hp',${v})" class="px-1.5 py-0.5 rounded bg-obsidian-800 hover:bg-obsidian-600 text-[10px] font-bold">${v > 0 ? '+' + v : v}</button>`).join('')}
-          </div>
+      <div class="md:col-span-5 bg-obsidian-950/80 rounded-lg px-3 py-2 border ${st.inCrisis ? 'border-crimsonFu crisis-glow' : 'border-slate-700/80'}">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="font-bold text-emerald-400 text-xs sm:text-sm">HP <span class="text-white">${hero.hp}/${st.maxHp}</span></span>
+          <span class="text-[11px] text-rose-400 font-medium">Crisis ≤${st.crisis}</span>
         </div>
         <div class="relative h-2 bg-obsidian-800 rounded-full overflow-hidden">
           <div class="h-full transition-all duration-300 ${st.inCrisis ? 'bg-crimsonFu' : 'bg-emeraldFu'}" style="width:${hpPct}%"></div>
           <div class="absolute top-0 bottom-0 w-0.5 bg-gold" style="left:${crisisPct}%" title="Crisis Threshold"></div>
         </div>
+        <div class="grid grid-cols-6 gap-1.5 mt-2">
+          ${[-10, -5, -1, 1, 5, 10]
+            .map(
+              v =>
+                `<button onclick="adjVital('hp',${v})" class="min-h-[38px] sm:min-h-[34px] px-1.5 py-1.5 rounded-md bg-obsidian-800 hover:bg-obsidian-600 active:scale-95 border border-slate-700/80 ${v < 0 ? 'text-rose-200 hover:border-crimsonFu/60' : 'text-emerald-200 hover:border-emeraldFu/60'} text-xs sm:text-[13px] font-bold transition touch-manipulation">${v > 0 ? '+' + v : v}</button>`
+            )
+            .join('')}
+        </div>
       </div>
 
       <!-- MP -->
-      <div class="md:col-span-3 bg-obsidian-950/80 rounded-lg px-2.5 py-1.5 border border-slate-700/80">
-        <div class="flex items-center justify-between mb-1">
-          <span class="font-bold text-arcane">MP <span class="text-white">${hero.mp}/${st.maxMp}</span></span>
-          <div class="flex gap-1">
-            ${[-10, -5, 5, 10].map(v => `<button onclick="adjVital('mp',${v})" class="px-1.5 py-0.5 rounded bg-obsidian-800 hover:bg-obsidian-600 text-[10px] font-bold">${v > 0 ? '+' + v : v}</button>`).join('')}
-          </div>
+      <div class="md:col-span-3 bg-obsidian-950/80 rounded-lg px-3 py-2 border border-slate-700/80">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="font-bold text-arcane text-xs sm:text-sm">MP <span class="text-white">${hero.mp}/${st.maxMp}</span></span>
         </div>
         <div class="h-2 bg-obsidian-800 rounded-full overflow-hidden">
           <div class="h-full bg-arcane transition-all duration-300" style="width:${mpPct}%"></div>
         </div>
+        <div class="grid grid-cols-4 gap-1.5 mt-2">
+          ${[-10, -5, 5, 10]
+            .map(
+              v =>
+                `<button onclick="adjVital('mp',${v})" class="min-h-[38px] sm:min-h-[34px] px-1.5 py-1.5 rounded-md bg-obsidian-800 hover:bg-obsidian-600 active:scale-95 border border-slate-700/80 ${v < 0 ? 'text-slate-200' : 'text-arcane'} text-xs sm:text-[13px] font-bold transition touch-manipulation">${v > 0 ? '+' + v : v}</button>`
+            )
+            .join('')}
+        </div>
       </div>
 
       <!-- IP, FP, ZENIT, XP -->
-      <div class="md:col-span-5 flex flex-wrap items-center justify-between md:justify-end gap-2">
-        <button onclick="openIpModal()" class="flex items-center gap-1.5 bg-obsidian-950/80 hover:bg-obsidian-800 border border-slate-700 rounded-lg px-2.5 py-1.5 transition" title="Spend or Recharge Inventory Points">
+      <div class="md:col-span-4 flex flex-wrap items-center justify-between md:justify-end gap-2">
+        <button onclick="openIpModal()" class="flex items-center gap-1.5 bg-obsidian-950/80 hover:bg-obsidian-800 border border-slate-700 rounded-lg px-2.5 py-2 transition touch-manipulation" title="Spend or Recharge Inventory Points">
           <span class="text-gold font-bold">IP</span>
           <span class="font-bold text-white">${hero.ip}/${st.maxIp}</span>
         </button>
 
-        <div class="flex items-center gap-1 bg-obsidian-950/80 border border-gold/40 rounded-lg px-2 py-1">
-          <span class="text-gold font-bold mr-0.5">FP</span>
-          <button onclick="adjFp(-1, 'Spent Fabula Point')" class="w-5 h-5 rounded bg-obsidian-800 hover:bg-obsidian-600 text-xs font-bold">-</button>
+        <div class="flex items-center gap-1.5 bg-obsidian-950/80 border border-gold/40 rounded-lg px-2 py-1">
+          <span class="text-gold font-bold">FP</span>
+          <button onclick="adjFp(-1, 'Spent Fabula Point')" class="w-8 h-8 rounded-md bg-obsidian-800 hover:bg-obsidian-600 active:scale-95 text-sm font-bold transition touch-manipulation">-</button>
           <span class="font-display font-bold text-gold-light text-sm px-1">${hero.fp}</span>
-          <button onclick="adjFp(1, 'Gained Fabula Point')" class="w-5 h-5 rounded bg-obsidian-800 hover:bg-obsidian-600 text-xs font-bold">+</button>
+          <button onclick="adjFp(1, 'Gained Fabula Point')" class="w-8 h-8 rounded-md bg-obsidian-800 hover:bg-obsidian-600 active:scale-95 text-sm font-bold transition touch-manipulation">+</button>
         </div>
 
-        <div class="flex items-center gap-1 bg-obsidian-950/80 border border-slate-700 rounded-lg px-2 py-1">
+        <div class="flex items-center gap-1 bg-obsidian-950/80 border border-slate-700 rounded-lg px-2.5 py-2">
           <span class="text-amber-300 font-bold">Zenit</span>
           <input type="number" value="${hero.zenit}" onchange="setHeroField('zenit', Math.max(0, Number(this.value)||0))" class="w-14 bg-transparent text-white font-bold text-right focus:outline-none" />
         </div>
 
-        <button onclick="openXpModal()" class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg ${hero.xp >= 10 ? 'bg-gold text-obsidian-950 font-extrabold animate-pulse' : 'bg-obsidian-800 border border-slate-700 text-arcane font-bold'} transition">
+        <button onclick="openXpModal()" class="flex items-center gap-1.5 px-2.5 py-2 rounded-lg ${hero.xp >= 10 ? 'bg-gold text-obsidian-950 font-extrabold animate-pulse' : 'bg-obsidian-800 border border-slate-700 text-arcane font-bold'} transition touch-manipulation">
           <span>XP ${hero.xp}/10</span>
         </button>
       </div>
