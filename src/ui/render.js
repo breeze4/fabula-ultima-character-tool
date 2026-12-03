@@ -121,4 +121,9 @@ export function render() {
 
   const renderer = TAB_RENDERERS[state.activeTab] || renderOverviewTab;
   document.getElementById('app-content').innerHTML = renderer(hero, st);
+
+  document.querySelectorAll('textarea[data-autosize]').forEach(el => {
+    el.style.height = 'auto';
+    el.style.height = `${el.scrollHeight}px`;
+  });
 }

@@ -31,15 +31,15 @@ export function renderOverviewTab(hero, st) {
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
             <div class="subpanel rounded-lg p-2.5">
               <label class="block text-[10px] uppercase text-gold font-bold mb-0.5">Identity</label>
-              <input type="text" value="${esc(hero.identity)}" onchange="setHeroField('identity', this.value)" class="w-full bg-transparent text-xs sm:text-sm text-white focus:outline-none" />
+              <textarea rows="1" data-autosize onchange="setHeroField('identity', this.value)" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" class="w-full bg-transparent text-xs sm:text-sm text-white leading-snug resize-none overflow-hidden break-words focus:outline-none">${esc(hero.identity)}</textarea>
             </div>
             <div class="subpanel rounded-lg p-2.5">
               <label class="block text-[10px] uppercase text-gold font-bold mb-0.5">Theme</label>
-              <input type="text" value="${esc(hero.theme)}" onchange="setHeroField('theme', this.value)" class="w-full bg-transparent text-xs sm:text-sm text-white focus:outline-none" />
+              <textarea rows="1" data-autosize onchange="setHeroField('theme', this.value)" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" class="w-full bg-transparent text-xs sm:text-sm text-white leading-snug resize-none overflow-hidden break-words focus:outline-none">${esc(hero.theme)}</textarea>
             </div>
             <div class="subpanel rounded-lg p-2.5">
               <label class="block text-[10px] uppercase text-gold font-bold mb-0.5">Origin</label>
-              <input type="text" value="${esc(hero.origin)}" onchange="setHeroField('origin', this.value)" class="w-full bg-transparent text-xs sm:text-sm text-white focus:outline-none" />
+              <textarea rows="1" data-autosize onchange="setHeroField('origin', this.value)" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" class="w-full bg-transparent text-xs sm:text-sm text-white leading-snug resize-none overflow-hidden break-words focus:outline-none">${esc(hero.origin)}</textarea>
             </div>
           </div>
         </section>
