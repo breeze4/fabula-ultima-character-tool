@@ -1,5 +1,6 @@
 import { createDefaultState } from './data/presets.js';
 import { STORAGE_KEY } from './data/rules.js';
+import { syncHeroToUrl } from './urlSync.js';
 
 let state = loadState();
 
@@ -26,11 +27,14 @@ export function setState(nextState) {
   state = nextState;
 }
 
-export function saveState() {
+export function saveState({ syncUrl = true } = {}) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (err) {
     console.error('Failed to save state to localStorage:', err);
+  }
+  if (syncUrl) {
+    syncHeroToUrl(getHero());
   }
 }
 

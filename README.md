@@ -11,7 +11,7 @@ An interactive tabletop RPG companion web app for **Fabula Ultima** (Core Rulebo
 - **Gear & High Fantasy Weapon Forge** — Equipment management, backpack, Zenit shop, and a custom Weapon Forge with modules and transforming weapon forms.
 - **Grimoire & Spells** — Built-in spell database plus custom spell creation and quick-cast MP/roll tracking.
 - **Zero Power & Quirk** — Zero Power trigger/effect builder with visual pie-clock progress and High Fantasy Quirks.
-- **Party & Clocks** — Multi-hero roster switcher (preloaded with sample heroes), session XP awards, interactive progress clocks, and full JSON export/import backed by `localStorage`.
+- **Party & Clocks** — Multi-hero roster switcher (preloaded with sample heroes), session XP awards, interactive progress clocks, `localStorage` persistence, single-character compressed URL sharing (`#hero=...` + **Copy Hero URL** button for Obsidian/cross-device sync), and full-party JSON export/import.
 
 ## Project Structure
 

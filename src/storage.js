@@ -1,6 +1,37 @@
-import { getState, saveState, setState } from './state.js';
+import { getHero, getState, saveState, setState } from './state.js';
 import { render } from './ui/render.js';
 import { toast } from './ui/utils.js';
+import { syncHeroToUrl } from './urlSync.js';
+
+async function writeToClipboard(text) {
+  if (navigator.clipboard?.writeText) {
+    await navigator.clipboard.writeText(text);
+    return;
+  }
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  document.execCommand('copy');
+  textarea.remove();
+}
+
+export async function copyHeroUrl() {
+  const hero = getHero();
+  const url = await syncHeroToUrl(hero);
+  if (!url) {
+    return toast('Failed to encode hero URL.', 'danger');
+  }
+
+  try {
+    await writeToClipboard(url);
+    toast(`Copied ${hero.name} URL to clipboard!`, 'gold');
+  } catch {
+    toast(`Updated address bar with ${hero.name} URL — copy it from your browser bar.`, 'info');
+  }
+}
 
 export function exportJSON() {
   const blob = new Blob([JSON.stringify(getState(), null, 2)], {
