@@ -6,6 +6,7 @@ import {
   HEROIC_SKILLS_DB,
   SYMBOL_TYPES,
 } from '../../data/classes.js';
+import { ruleTip } from '../tooltip.js';
 import { esc } from '../utils.js';
 
 export function renderClassesTab(hero, st) {
@@ -18,8 +19,8 @@ export function renderClassesTab(hero, st) {
     <div class="space-y-5">
       <section class="panel rounded-xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="font-display font-bold text-lg text-gold-light">Classes & Skills (Total Lv ${st.level}/50)</h2>
-          <p class="text-xs text-slate-400">All 15 Core + 4 High Fantasy Atlas classes. Max 10 levels per class.</p>
+          <h2 class="font-display font-bold text-lg text-gold-light">${ruleTip('classes', `Classes & Skills (Total Lv ${st.level}/50)`)}</h2>
+          <p class="text-xs text-slate-400">All 15 Core + 4 High Fantasy Atlas classes. Max 10 levels per class; each skill's Skill Level (SL) scales its effects.</p>
           ${st.nonMastered > 3 ? `<div class="mt-1.5 text-xs text-rose-300 font-semibold">⚠ Rule check: Max 3 non-mastered classes at once (currently ${st.nonMastered}).</div>` : ''}
         </div>
         <div class="flex items-center gap-2">

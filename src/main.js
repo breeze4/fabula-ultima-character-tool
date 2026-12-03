@@ -4,6 +4,7 @@ import { getHero, getState, saveState } from './state.js';
 import * as storage from './storage.js';
 import * as modals from './ui/modals.js';
 import { initHeroSwitcher, render, switchTab } from './ui/render.js';
+import { initTooltips } from './ui/tooltip.js';
 import { closeModal, initModalOverlay, toast } from './ui/utils.js';
 import {
   decodeHero,
@@ -48,6 +49,7 @@ async function loadHeroFromCurrentHash({ notify = true } = {}) {
 async function boot() {
   initModalOverlay();
   initHeroSwitcher();
+  initTooltips();
 
   const loadedFromHash = await loadHeroFromCurrentHash();
   if (!loadedFromHash) {

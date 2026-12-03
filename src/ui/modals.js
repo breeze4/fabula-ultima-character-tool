@@ -11,7 +11,7 @@ export function openIpModal() {
   openModal(`
     <div class="space-y-3">
       <div class="flex justify-between items-center">
-        <h3 class="font-display font-bold text-base text-gold-light">Inventory Points (${hero.ip}/${stats.maxIp})</h3>
+        <h3 class="font-display font-bold text-base text-gold-light">Inventory Points (IP) — ${hero.ip}/${stats.maxIp}</h3>
         <button onclick="closeModal()" class="text-slate-400">✕</button>
       </div>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
@@ -74,14 +74,14 @@ export function openXpModal() {
   openModal(`
     <div class="space-y-3 text-xs">
       <div class="flex justify-between items-center">
-        <h3 class="font-display font-bold text-base text-gold-light">Experience &amp; Session Calculator</h3>
+        <h3 class="font-display font-bold text-base text-gold-light">Experience Points (XP) &amp; Session Calculator</h3>
         <button onclick="closeModal()" class="text-slate-400">✕</button>
       </div>
       <div class="subpanel rounded-lg p-3 space-y-2">
-        <div class="font-bold text-arcane">Session XP Formula: 5 + Ultima Spent + floor(Party FP Spent / Party Size)</div>
+        <div class="font-bold text-arcane">Session XP Formula: 5 + Ultima Points Spent + floor(Party Fabula Points Spent / Party Size)</div>
         <div class="grid grid-cols-2 gap-2">
-          <label>Ultima Spent <input id="xp-ult" type="number" value="0" class="w-full bg-obsidian-900 border border-slate-600 rounded px-2 py-1 mt-1 text-white" /></label>
-          <label>Party FP Spent <input id="xp-fp" type="number" value="0" class="w-full bg-obsidian-900 border border-slate-600 rounded px-2 py-1 mt-1 text-white" /></label>
+          <label>Ultima Points Spent <input id="xp-ult" type="number" value="0" class="w-full bg-obsidian-900 border border-slate-600 rounded px-2 py-1 mt-1 text-white" /></label>
+          <label>Party Fabula Points (FP) Spent <input id="xp-fp" type="number" value="0" class="w-full bg-obsidian-900 border border-slate-600 rounded px-2 py-1 mt-1 text-white" /></label>
         </div>
         <button onclick="awardSessionXp()" class="w-full py-1.5 rounded bg-arcane/20 hover:bg-arcane/35 border border-arcane/50 text-arcane font-bold">Award Session XP to All Heroes</button>
       </div>
@@ -264,11 +264,18 @@ export function openMiscModal() {
         <h3 class="font-display font-bold text-base text-gold-light">Manual Stat Bonuses / Overrides</h3>
         <button onclick="closeModal()" class="text-slate-400">✕</button>
       </div>
-      <div class="grid grid-cols-3 gap-2">
-        ${['hp', 'mp', 'ip', 'def', 'mdef', 'init']
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        ${[
+          ['hp', 'Hit Points (HP)'],
+          ['mp', 'Mind Points (MP)'],
+          ['ip', 'Inventory Points (IP)'],
+          ['def', 'Defense (DEF)'],
+          ['mdef', 'Magic Defense (M.DEF)'],
+          ['init', 'Initiative (INIT)'],
+        ]
           .map(
-            key => `
-          <label class="uppercase text-[10px] text-slate-400">${key}
+            ([key, label]) => `
+          <label class="text-[11px] text-slate-300">${label}
             <input id="misc-${key}" type="number" value="${misc[key] || 0}" class="w-full bg-obsidian-900 border border-slate-600 rounded px-2 py-1 mt-1 text-white" />
           </label>
         `

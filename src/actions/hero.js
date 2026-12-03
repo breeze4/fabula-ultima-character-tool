@@ -10,6 +10,11 @@ export function setHeroField(key, value) {
   render();
 }
 
+export function setHeroTextLive(key, value) {
+  getHero()[key] = value;
+  saveState();
+}
+
 export function setNested(objKey, key, value) {
   getHero()[objKey][key] = value;
   saveState();

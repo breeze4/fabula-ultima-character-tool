@@ -1,4 +1,5 @@
 import { QUIRKS_DB, ZERO_EFFECTS } from '../../data/rules.js';
+import { ruleTip } from '../tooltip.js';
 import { esc, renderPieClockSVG } from '../utils.js';
 
 export function renderZeroTab(hero, st) {
@@ -12,7 +13,7 @@ export function renderZeroTab(hero, st) {
       <div class="lg:col-span-7">
         <section class="panel rounded-xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="font-display font-bold text-lg text-gold-light">High Fantasy Zero Power</h2>
+            <h2 class="font-display font-bold text-lg text-gold-light">${ruleTip('zeroPower', 'High Fantasy Zero Power')}</h2>
             <button onclick="genZeroName()" class="px-3 py-1.5 rounded-lg bg-arcane/20 hover:bg-arcane/35 border border-arcane/50 text-arcane text-xs font-semibold">🎲 Generate JRPG Name</button>
           </div>
 
@@ -50,7 +51,7 @@ export function renderZeroTab(hero, st) {
       <!-- QUIRK (5 COLS) -->
       <div class="lg:col-span-5">
         <section class="panel rounded-xl p-5 space-y-3">
-          <h2 class="font-display font-bold text-lg text-gold-light">High Fantasy Quirk</h2>
+          <h2 class="font-display font-bold text-lg text-gold-light">${ruleTip('quirk', 'High Fantasy Quirk')}</h2>
           <select onchange="setNested('quirk','id',this.value)" class="w-full bg-obsidian-900 border border-gold/40 rounded-lg px-3 py-2 text-sm text-white">
             ${QUIRKS_DB.map(x => `<option value="${x.id}" ${hero.quirk.id===x.id?'selected':''}>${x.name}</option>`).join('')}
           </select>

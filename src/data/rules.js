@@ -3,13 +3,20 @@
 export const DIE_STEPS = [6, 8, 10, 12];
 export const STORAGE_KEY = 'fu_companion_v2';
 
+export const ATTRIBUTE_LABELS = {
+  dex: 'Dexterity (DEX)',
+  ins: 'Insight (INS)',
+  mig: 'Might (MIG)',
+  wlp: 'Willpower (WLP)',
+};
+
 export const STATUS_EFFECTS = [
-  { id: 'dazed',    name: 'Dazed',    desc: 'INS -1 step',         affects: { ins: -1 } },
-  { id: 'enraged',  name: 'Enraged',  desc: 'DEX & INS -1 step',   affects: { dex: -1, ins: -1 } },
-  { id: 'poisoned', name: 'Poisoned', desc: 'MIG & WLP -1 step',   affects: { mig: -1, wlp: -1 } },
-  { id: 'shaken',   name: 'Shaken',   desc: 'WLP -1 step',         affects: { wlp: -1 } },
-  { id: 'slow',     name: 'Slow',     desc: 'DEX -1 step',         affects: { dex: -1 } },
-  { id: 'weak',     name: 'Weak',     desc: 'MIG -1 step',         affects: { mig: -1 } },
+  { id: 'dazed',    name: 'Dazed',    desc: 'Insight (INS) -1 die step',                 affects: { ins: -1 } },
+  { id: 'enraged',  name: 'Enraged',  desc: 'Dexterity (DEX) & Insight (INS) -1 step',   affects: { dex: -1, ins: -1 } },
+  { id: 'poisoned', name: 'Poisoned', desc: 'Might (MIG) & Willpower (WLP) -1 step',     affects: { mig: -1, wlp: -1 } },
+  { id: 'shaken',   name: 'Shaken',   desc: 'Willpower (WLP) -1 die step',               affects: { wlp: -1 } },
+  { id: 'slow',     name: 'Slow',     desc: 'Dexterity (DEX) -1 die step',               affects: { dex: -1 } },
+  { id: 'weak',     name: 'Weak',     desc: 'Might (MIG) -1 die step',                   affects: { mig: -1 } },
 ];
 
 export const FORGE_BASE_COST = 300;

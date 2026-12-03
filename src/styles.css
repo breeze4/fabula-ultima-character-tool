@@ -32,6 +32,55 @@ body {
   animation: crisisPulse 1.6s infinite ease-in-out;
 }
 
+.rule-term {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  cursor: help;
+  text-decoration: underline dotted rgba(230, 184, 92, 0.55);
+  text-underline-offset: 3px;
+}
+
+.rule-term:hover,
+.rule-term:focus-visible {
+  text-decoration-color: #f4d58d;
+  outline: none;
+}
+
+.rule-tip-icon,
+.rule-tip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1rem;
+  height: 1rem;
+  border-radius: 9999px;
+  font-size: 0.625rem;
+  font-weight: 800;
+  line-height: 1;
+  background: rgba(86, 207, 225, 0.16);
+  border: 1px solid rgba(86, 207, 225, 0.45);
+  color: #56cfe1;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+.rule-tip-btn {
+  cursor: help;
+  width: 1.25rem;
+  height: 1.25rem;
+  font-size: 0.6875rem;
+}
+
+.rule-term:hover .rule-tip-icon,
+.rule-tip-btn:hover,
+.rule-tip-btn:focus-visible {
+  background: rgba(230, 184, 92, 0.28);
+  border-color: #e6b85c;
+  color: #f4d58d;
+  outline: none;
+}
+
 @keyframes crisisPulse {
   0%, 100% {
     box-shadow: 0 0 0 0 rgba(230, 57, 70, 0.55);

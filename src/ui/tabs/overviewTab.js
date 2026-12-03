@@ -1,7 +1,8 @@
-import { DIE_STEPS, STATUS_EFFECTS } from '../../data/rules.js';
+import { ATTRIBUTE_LABELS, DIE_STEPS, STATUS_EFFECTS } from '../../data/rules.js';
 import { SPELLS_DB } from '../../data/spells.js';
 import { getActiveForm, getBondStrength } from '../../engine.js';
 import { getState } from '../../state.js';
+import { ruleTip } from '../tooltip.js';
 import { esc } from '../utils.js';
 
 export function renderOverviewTab(hero, st) {
@@ -29,17 +30,38 @@ export function renderOverviewTab(hero, st) {
             </div>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <div class="subpanel rounded-lg p-2.5">
-              <label class="block text-[10px] uppercase text-gold font-bold mb-0.5">Identity</label>
-              <textarea rows="1" data-autosize onchange="setHeroField('identity', this.value)" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" class="w-full bg-transparent text-xs sm:text-sm text-white leading-snug resize-none overflow-hidden break-words focus:outline-none">${esc(hero.identity)}</textarea>
+            <div class="subpanel rounded-lg p-2.5 space-y-1">
+              <div class="text-[10px] uppercase text-gold font-bold">${ruleTip('identity', 'Identity')}</div>
+              <textarea
+                rows="2"
+                data-autosize
+                aria-label="Identity"
+                placeholder="e.g. Wandering Blade"
+                oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px';setHeroTextLive('identity', this.value)"
+                class="w-full min-h-[42px] bg-obsidian-900/75 border border-slate-700/80 hover:border-gold/45 focus:border-gold rounded-md px-2 py-1.5 text-xs sm:text-sm text-white leading-snug resize-none overflow-hidden break-words focus:outline-none transition"
+              >${esc(hero.identity)}</textarea>
             </div>
-            <div class="subpanel rounded-lg p-2.5">
-              <label class="block text-[10px] uppercase text-gold font-bold mb-0.5">Theme</label>
-              <textarea rows="1" data-autosize onchange="setHeroField('theme', this.value)" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" class="w-full bg-transparent text-xs sm:text-sm text-white leading-snug resize-none overflow-hidden break-words focus:outline-none">${esc(hero.theme)}</textarea>
+            <div class="subpanel rounded-lg p-2.5 space-y-1">
+              <div class="text-[10px] uppercase text-gold font-bold">${ruleTip('theme', 'Theme')}</div>
+              <textarea
+                rows="2"
+                data-autosize
+                aria-label="Theme"
+                placeholder="e.g. Mercy, Duty, Hope"
+                oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px';setHeroTextLive('theme', this.value)"
+                class="w-full min-h-[42px] bg-obsidian-900/75 border border-slate-700/80 hover:border-gold/45 focus:border-gold rounded-md px-2 py-1.5 text-xs sm:text-sm text-white leading-snug resize-none overflow-hidden break-words focus:outline-none transition"
+              >${esc(hero.theme)}</textarea>
             </div>
-            <div class="subpanel rounded-lg p-2.5">
-              <label class="block text-[10px] uppercase text-gold font-bold mb-0.5">Origin</label>
-              <textarea rows="1" data-autosize onchange="setHeroField('origin', this.value)" oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'" class="w-full bg-transparent text-xs sm:text-sm text-white leading-snug resize-none overflow-hidden break-words focus:outline-none">${esc(hero.origin)}</textarea>
+            <div class="subpanel rounded-lg p-2.5 space-y-1">
+              <div class="text-[10px] uppercase text-gold font-bold">${ruleTip('origin', 'Origin')}</div>
+              <textarea
+                rows="2"
+                data-autosize
+                aria-label="Origin"
+                placeholder="e.g. The Wilds"
+                oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px';setHeroTextLive('origin', this.value)"
+                class="w-full min-h-[42px] bg-obsidian-900/75 border border-slate-700/80 hover:border-gold/45 focus:border-gold rounded-md px-2 py-1.5 text-xs sm:text-sm text-white leading-snug resize-none overflow-hidden break-words focus:outline-none transition"
+              >${esc(hero.origin)}</textarea>
             </div>
           </div>
         </section>
@@ -47,7 +69,7 @@ export function renderOverviewTab(hero, st) {
         <!-- ATTRIBUTES, STATUS EFFECTS & DERIVED STATS -->
         <section class="panel rounded-xl p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between">
-            <h2 class="font-display font-bold text-sm text-gold uppercase tracking-wider">Attributes & Status Effects</h2>
+            <h2 class="font-display font-bold text-sm text-gold uppercase tracking-wider">Attributes &amp; ${ruleTip('statuses', 'Status Effects')}</h2>
             <button onclick="openMiscModal()" class="text-[11px] text-arcane hover:underline">Manual Overrides</button>
           </div>
 
@@ -56,7 +78,7 @@ export function renderOverviewTab(hero, st) {
               const base = hero.attributes[a], cur = st.cur[a];
               return `
                 <div class="subpanel rounded-lg p-3 text-center">
-                  <div class="text-xs font-bold uppercase text-gold">${a.toUpperCase()}</div>
+                  <div class="text-[11px] font-bold text-gold leading-tight flex justify-center">${ruleTip(a, ATTRIBUTE_LABELS[a])}</div>
                   <div class="text-2xl font-display font-extrabold my-0.5 ${cur < base ? 'text-crimsonFu' : 'text-white'}">d${cur}</div>
                   <div class="text-[11px] text-slate-400">Base:
                     <select onchange="setBaseAttr('${a}', this.value)" class="bg-obsidian-900 border border-slate-600 rounded px-1 py-0.5 text-xs text-white">
@@ -84,15 +106,15 @@ export function renderOverviewTab(hero, st) {
           <!-- DERIVED -->
           <div class="grid grid-cols-3 gap-3 pt-2 border-t border-slate-700/60">
             <div class="bg-obsidian-950/70 rounded-lg p-2.5 text-center border border-slate-800">
-              <div class="text-[10px] uppercase text-slate-400 font-semibold">Defense</div>
+              <div class="text-[10px] uppercase text-slate-400 font-semibold flex justify-center">${ruleTip('def', 'Defense (DEF)')}</div>
               <div class="text-xl font-display font-bold text-gold-light">${st.def}</div>
             </div>
             <div class="bg-obsidian-950/70 rounded-lg p-2.5 text-center border border-slate-800">
-              <div class="text-[10px] uppercase text-slate-400 font-semibold">Magic Def</div>
+              <div class="text-[10px] uppercase text-slate-400 font-semibold flex justify-center">${ruleTip('mdef', 'Magic Defense (M.DEF)')}</div>
               <div class="text-xl font-display font-bold text-arcane">${st.mdef}</div>
             </div>
             <div class="bg-obsidian-950/70 rounded-lg p-2.5 text-center border border-slate-800">
-              <div class="text-[10px] uppercase text-slate-400 font-semibold">Initiative</div>
+              <div class="text-[10px] uppercase text-slate-400 font-semibold flex justify-center">${ruleTip('init', 'Initiative (INIT)')}</div>
               <div class="text-xl font-display font-bold text-white">${st.init >= 0 ? '+'+st.init : st.init}</div>
             </div>
           </div>
@@ -101,7 +123,7 @@ export function renderOverviewTab(hero, st) {
         <!-- BONDS (UP TO 6) -->
         <section class="panel rounded-xl p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="font-display font-bold text-sm text-gold uppercase tracking-wider">Bonds (${hero.bonds.length}/6)</h2>
+            <h2 class="font-display font-bold text-sm text-gold uppercase tracking-wider">${ruleTip('bonds', `Bonds (${hero.bonds.length}/6)`)}</h2>
             <button onclick="addBond()" ${hero.bonds.length >= 6 ? 'disabled' : ''} class="px-2.5 py-1 rounded-lg bg-gold/20 hover:bg-gold/30 border border-gold/50 text-gold-light text-xs font-semibold disabled:opacity-40">+ Add Bond</button>
           </div>
           ${hero.bonds.length === 0 ? `<div class="text-xs text-slate-500 italic">No Bonds created yet.</div>` : `
@@ -110,7 +132,7 @@ export function renderOverviewTab(hero, st) {
                 <div class="subpanel rounded-lg p-2.5 space-y-2">
                   <div class="flex items-center justify-between gap-2">
                     <input type="text" value="${esc(b.target)}" onchange="updateBondTarget(${i}, this.value)" class="bg-obsidian-900 border border-slate-700 rounded px-2 py-1 text-xs font-bold text-white flex-1" />
-                    <span class="px-2 py-0.5 rounded bg-arcane/20 text-arcane text-[11px] font-bold">Str ${getBondStrength(b)}</span>
+                    <span class="px-2 py-0.5 rounded bg-arcane/20 text-arcane text-[11px] font-bold">Strength ${getBondStrength(b)}</span>
                     <button onclick="removeBond(${i})" class="text-xs text-rose-400 hover:underline">×</button>
                   </div>
                   <div class="grid grid-cols-3 gap-1.5 text-[10px]">
@@ -138,22 +160,22 @@ export function renderOverviewTab(hero, st) {
       <div class="lg:col-span-5 space-y-5">
         <!-- DICE ROLLER -->
         <section class="panel rounded-xl p-4 sm:p-5 space-y-3.5">
-          <h2 class="font-display font-bold text-sm text-gold uppercase tracking-wider">Interactive Dice Roller</h2>
+          <h2 class="font-display font-bold text-sm text-gold uppercase tracking-wider">${ruleTip('roller', 'Interactive Dice Roller')}</h2>
           <div class="grid grid-cols-3 gap-2">
             <div>
-              <label class="block text-[10px] uppercase text-slate-400 mb-1">Attr 1</label>
+              <label class="block text-[10px] uppercase text-slate-400 mb-1">Attribute 1</label>
               <select onchange="setRollerField('a1', this.value)" class="w-full bg-obsidian-900 border border-slate-600 rounded-lg px-2 py-1.5 text-xs text-white">
-                ${['DEX','INS','MIG','WLP'].map(a => `<option value="${a}" ${getState().roller.a1===a?'selected':''}>${a} (d${st.cur[a.toLowerCase()]})</option>`).join('')}
+                ${['DEX','INS','MIG','WLP'].map(a => `<option value="${a}" ${getState().roller.a1===a?'selected':''}>${ATTRIBUTE_LABELS[a.toLowerCase()]} — d${st.cur[a.toLowerCase()]}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="block text-[10px] uppercase text-slate-400 mb-1">Attr 2</label>
+              <label class="block text-[10px] uppercase text-slate-400 mb-1">Attribute 2</label>
               <select onchange="setRollerField('a2', this.value)" class="w-full bg-obsidian-900 border border-slate-600 rounded-lg px-2 py-1.5 text-xs text-white">
-                ${['DEX','INS','MIG','WLP'].map(a => `<option value="${a}" ${getState().roller.a2===a?'selected':''}>${a} (d${st.cur[a.toLowerCase()]})</option>`).join('')}
+                ${['DEX','INS','MIG','WLP'].map(a => `<option value="${a}" ${getState().roller.a2===a?'selected':''}>${ATTRIBUTE_LABELS[a.toLowerCase()]} — d${st.cur[a.toLowerCase()]}</option>`).join('')}
               </select>
             </div>
             <div>
-              <label class="block text-[10px] uppercase text-slate-400 mb-1">Flat Mod</label>
+              <label class="block text-[10px] uppercase text-slate-400 mb-1">Flat Modifier</label>
               <input type="number" value="${getState().roller.mod}" onchange="setRollerField('mod', Number(this.value) || 0)" class="w-full bg-obsidian-900 border border-slate-600 rounded-lg px-2 py-1.5 text-xs text-white text-center" />
             </div>
           </div>
@@ -174,7 +196,7 @@ export function renderOverviewTab(hero, st) {
                   <span>${esc(hero.equipment.mainHand.name)}</span>
                   ${hero.equipment.mainHand.isTransforming ? `<span class="px-1.5 py-0.5 rounded bg-arcane/20 text-arcane text-[10px]">Form ${(hero.equipment.mainHand.activeForm||0)+1}</span>` : ''}
                 </div>
-                <div class="text-[11px] text-slate-400">[${activeW.acc[0]}+${activeW.acc[1]}]${activeW.accMod?(activeW.accMod>0?'+'+activeW.accMod:activeW.accMod):''} • [HR+${activeW.dmg}] ${activeW.dmgType}</div>
+                <div class="text-[11px] text-slate-400">Accuracy [${activeW.acc[0]}+${activeW.acc[1]}]${activeW.accMod?(activeW.accMod>0?'+'+activeW.accMod:activeW.accMod):''} • Damage [High Roll (HR) + ${activeW.dmg}] ${activeW.dmgType}</div>
               </div>
               <div class="flex gap-1.5">
                 ${hero.equipment.mainHand.isTransforming ? `<button onclick="toggleWeaponForm()" class="px-2.5 py-1.5 rounded-lg bg-arcane/20 hover:bg-arcane/35 border border-arcane/50 text-arcane text-xs font-semibold">Switch Form</button>` : ''}
@@ -243,7 +265,7 @@ export function renderLastRollBox(hero) {
         <div class="text-center"><div class="text-[10px] text-slate-400">Total${r.mod?` (${r.mod>0?'+'+r.mod:r.mod})`:''}${r.bondBonus?` (+${r.bondBonus}B)`:''}</div><div class="text-2xl font-display font-extrabold text-gold-light">${total}</div></div>
       </div>
       <div class="flex items-center justify-between text-xs bg-obsidian-900 rounded px-2.5 py-1.5 border border-slate-800">
-        <span>HR: <strong class="text-white">${hr}</strong></span>
+        <span>${ruleTip('hr', 'High Roll (HR)')}: <strong class="text-white">${hr}</strong></span>
         ${dmg !== null ? `<span>Damage: <strong class="text-rose-400">${dmg} ${esc(r.dmgType)}</strong></span>` : ''}
       </div>
       ${isFumble && !r.fumbleClaimed ? `
@@ -252,8 +274,8 @@ export function renderLastRollBox(hero) {
       ${!isFumble ? `
         <div class="pt-2 border-t border-slate-800 space-y-1.5">
           <div class="grid grid-cols-3 gap-1.5 text-[11px]">
-            <button onclick="rerollCheck('d1')" class="py-1 rounded bg-obsidian-800 hover:bg-gold/20 border border-slate-700">Reroll D1 (1 FP)</button>
-            <button onclick="rerollCheck('d2')" class="py-1 rounded bg-obsidian-800 hover:bg-gold/20 border border-slate-700">Reroll D2 (1 FP)</button>
+            <button onclick="rerollCheck('d1')" class="py-1 rounded bg-obsidian-800 hover:bg-gold/20 border border-slate-700">Reroll Die 1 (1 FP)</button>
+            <button onclick="rerollCheck('d2')" class="py-1 rounded bg-obsidian-800 hover:bg-gold/20 border border-slate-700">Reroll Die 2 (1 FP)</button>
             <button onclick="rerollCheck('both')" class="py-1 rounded bg-obsidian-800 hover:bg-gold/20 border border-slate-700">Reroll Both (1 FP)</button>
           </div>
           ${hero.bonds.length > 0 && !r.bondBonus ? `

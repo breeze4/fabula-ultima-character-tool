@@ -1,5 +1,6 @@
 import { computeStats } from '../../engine.js';
 import { getState } from '../../state.js';
+import { ruleTip } from '../tooltip.js';
 import { esc, renderPieClockSVG } from '../utils.js';
 
 export function renderPartyTab() {
@@ -24,11 +25,11 @@ export function renderPartyTab() {
                   </div>
                   <button onclick="selectHero('${h.id}')" class="px-2.5 py-1 rounded bg-obsidian-800 hover:bg-gold/25 border border-slate-600 text-xs font-semibold">Select</button>
                 </div>
-                <div class="grid grid-cols-4 gap-1.5 text-center text-xs">
-                  <div class="bg-obsidian-950/80 rounded p-1.5"><div class="text-[10px] text-emerald-400">HP</div><div class="font-bold ${s.inCrisis?'text-crimsonFu':'text-white'}">${h.hp}/${s.maxHp}</div></div>
-                  <div class="bg-obsidian-950/80 rounded p-1.5"><div class="text-[10px] text-arcane">MP</div><div class="font-bold text-white">${h.mp}/${s.maxMp}</div></div>
-                  <div class="bg-obsidian-950/80 rounded p-1.5"><div class="text-[10px] text-gold">IP</div><div class="font-bold text-white">${h.ip}/${s.maxIp}</div></div>
-                  <div class="bg-obsidian-950/80 rounded p-1.5"><div class="text-[10px] text-gold-light">FP</div><div class="font-bold text-gold-light">${h.fp}</div></div>
+                <div class="grid grid-cols-2 gap-1.5 text-xs">
+                  <div class="bg-obsidian-950/80 rounded px-2 py-1.5 flex items-center justify-between"><span class="text-[10px] text-emerald-400">Hit Points (HP)</span><span class="font-bold ${s.inCrisis?'text-crimsonFu':'text-white'}">${h.hp}/${s.maxHp}</span></div>
+                  <div class="bg-obsidian-950/80 rounded px-2 py-1.5 flex items-center justify-between"><span class="text-[10px] text-arcane">Mind Points (MP)</span><span class="font-bold text-white">${h.mp}/${s.maxMp}</span></div>
+                  <div class="bg-obsidian-950/80 rounded px-2 py-1.5 flex items-center justify-between"><span class="text-[10px] text-gold">Inventory Points (IP)</span><span class="font-bold text-white">${h.ip}/${s.maxIp}</span></div>
+                  <div class="bg-obsidian-950/80 rounded px-2 py-1.5 flex items-center justify-between"><span class="text-[10px] text-gold-light">Fabula Points (FP)</span><span class="font-bold text-gold-light">${h.fp}</span></div>
                 </div>
                 <div class="text-[11px] text-slate-400">
                   Statuses: ${h.statuses.length ? `<span class="text-rose-300 font-semibold">${h.statuses.join(', ')}</span>` : 'None'}
@@ -42,7 +43,7 @@ export function renderPartyTab() {
       <!-- SVG PIE CLOCKS MANAGER -->
       <section class="panel rounded-xl p-4 sm:p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="font-display font-bold text-lg text-gold-light">Campaign & Scene Clocks</h2>
+          <h2 class="font-display font-bold text-lg text-gold-light">${ruleTip('clocks', 'Campaign & Scene Clocks')}</h2>
           <button onclick="openNewClockModal()" class="px-3 py-1.5 rounded-lg bg-arcane/20 hover:bg-arcane/35 border border-arcane/50 text-arcane text-xs font-semibold">+ New Clock</button>
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
